@@ -70,3 +70,27 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - テーマCSS変数は `src/app/globals.css` の `:root` と `[data-theme="..."]` で定義
 - パスエイリアス: `@/*` → `src/*`
 - docs/standards.md の命名規則に従うこと。
+
+## ドキュメント体制（SoT）
+
+1つの情報は1か所だけに書く。ほかの場所からは、ファイル名で指す
+
+| 情報 | 持つ場所 |
+|---|---|
+| 何を作るか（機能、画面、URL） | [docs/spec.md](docs/spec.md) |
+| LP の設計 | [docs/spec/lp.md](docs/spec/lp.md) |
+| スコア計算 | [docs/spec/scoring.md](docs/spec/scoring.md) |
+| 実装計画 | [docs/plan.md](docs/plan.md) |
+| デプロイ手順 | [docs/deploy.md](docs/deploy.md) |
+| 命名規則 | [docs/standards.md](docs/standards.md) |
+| セキュリティ対策 | [docs/security.md](docs/security.md) |
+| コマンド、構成、守る決まり | この CLAUDE.md |
+| docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
+
+## 仕様の扱い
+
+- `docs/spec.md` が入口。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
+- 実装の前に、その機能に関わる docs/ のファイルを読む
+- 画面に出す固定文は、仕様の文を一字一句そのまま使う
+- コードが仕様と食い違っていたら、コードを仕様に合わせる
+- 仕様を変えるときは、変える前に案をユーザーに見せる。同意を得たら、docs/ を先に直してからコードを直す
