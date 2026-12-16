@@ -71,6 +71,28 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - パスエイリアス: `@/*` → `src/*`
 - docs/standards.md の命名規則に従うこと。
 
+## D1（データベース）
+
+[Cloudflare D1](https://developers.cloudflare.com/d1/) を使う製品が、表の定義（`migrations/`）と SQL を書くときの決まり。D1 を使わない製品には該当しない
+
+D1 の無料の枠と料金は、SQL を送った回数ではなく、データベースが調べたレコードの数で数える（公式の [Pricing](https://developers.cloudflare.com/d1/platform/pricing/) のページ）
+
+- 読んだ数は、返したレコードの数ではなく、調べたレコードの数。索引の無い列で絞る SQL は、返すのが1件でも、表の全レコードを読んだ数になる（1000 件の表から1件を探すと、索引なしは 1000、索引ありは 1）
+- 無料の枠は、読む数が1日 500 万レコード、書く数が1日 10 万レコード。届くと、その日（UTC の 0 時まで）は D1 に SQL を送れない
+- 索引を付けた列を書くと、書いた数が1つ多く数えられる
+
+決まり
+
+- `WHERE`・`JOIN`・`ORDER BY` で使う列に、索引か主キーを付ける。2つの列で絞る SQL には、その2つの列の索引を付ける。表の全レコードを読む SQL を書かない
+- 索引は、SQL が絞る・つなぐ・並べるのに使う列にだけ付ける（付けた数だけ、書く数が増える）
+- 主キーが文字か、複数の列の表は、`WITHOUT ROWID` を付けて作る。付けないと、主キーの索引が表とは別に作られ（[SQLite の WITHOUT ROWID のページ](https://www.sqlite.org/withoutrowid.html)）、1件書くたびに書いた数が2になる
+- `ORDER BY RANDOM()` と、先頭が `%` の `LIKE`（`LIKE '%語%'`）を使わない。どちらも全レコードを読む（公式の [Use indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/) のページの「Indexes and your bill」）
+- SQL か表の定義を足す・変えるときは、その SQL の頭に `EXPLAIN QUERY PLAN` を付けて開発環境の D1 で実行し、結果を確かめる。`SCAN`（全レコードを読む）が出たら、索引か SQL を直す。`SEARCH` で始まる行（`USING INDEX`、`USING COVERING INDEX`、`USING PRIMARY KEY`、`USING INTEGER PRIMARY KEY` のどれかが続く）なら通す。開発環境はレコードが少なく、読んだ数の大きさでは索引の付け忘れに気づけないので、この確かめで見つける
+- 開発のときは、D1 が SQL ごとに返す `meta.rows_read` と `meta.rows_written` を、サーバーのログに出す
+- 全員に同じ内容を返す読み出しは、返事をキャッシュして、D1 を読む回数を減らす。キャッシュする時間は `docs/spec.md` で決める
+- ページを開いただけでは、D1 に書かない
+- 公開したあとに、読む数が多い SQL を見るコマンドは `npx wrangler d1 insights {データベース名}`（公式の [Metrics and analytics](https://developers.cloudflare.com/d1/observability/metrics-analytics/) のページに、実験中のコマンドとある）
+
 ## ドキュメント体制（SoT）
 
 1つの情報は1か所だけに書く。ほかの場所からは、ファイル名で指す
