@@ -89,6 +89,9 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | コマンド、構成、守る決まり | この CLAUDE.md |
 | docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
 
+- 文書（docs/ の文書、CLAUDE.md、README.md、`.claude/` の文書）を書く・直すときは、docs/standards.md の「文書の文体」に従う。文書の書き方の決まりを足すときは、その節に足す
+- 文書に書くファイルは、このリポの中のパスで指す（ほかのリポのパスは、このリポだけを開いた人と Claude には開けない）。このリポに無い文書に触れるときは、「このリポに置かない」とだけ書く
+
 ## 共通ルールの読み込み
 
 次の4つは、下の行でこの CLAUDE.md に取り込まれ、会話のはじめに全文が読み込まれる。読み直さなくてよい。文書を足す・消すときは、この行と上の表を一緒に直す
