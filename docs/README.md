@@ -3,7 +3,7 @@
 ## 共通ルール
 | ファイル | 内容 |
 |---------|------|
-| [standards.md](standards.md) | 命名規則 |
+| [standards.md](standards.md) | 命名規則、文書の文体 |
 | [copy.md](copy.md) | 画面の文言の採点基準 |
 | [media.md](media.md) | 写真と動画の形式・大きさ・読み込み方 |
 

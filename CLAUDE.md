@@ -82,7 +82,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | スコア計算 | [docs/spec/scoring.md](docs/spec/scoring.md) |
 | 実装計画 | [docs/plan.md](docs/plan.md) |
 | デプロイ手順 | [docs/deploy.md](docs/deploy.md) |
-| 命名規則 | [docs/standards.md](docs/standards.md) |
+| 命名規則、文書の文体 | [docs/standards.md](docs/standards.md) |
 | セキュリティ対策 | [docs/security.md](docs/security.md) |
 | 画面の文言の採点基準 | [docs/copy.md](docs/copy.md) |
 | 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
@@ -103,6 +103,6 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - `docs/spec.md` が入口。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
 - 実装の前に、その機能に関わる docs/ のファイルを読む
 - 画面に出す固定文は、仕様の文を一字一句そのまま使う。文言を新しく書く・直すときは、docs/copy.md で採点してから見せる
-- 写真か動画を `public/` に足すときは、docs/media.md の決まりで載せる。足したら `node scripts/check-media.mjs` を流す。この検査は `npm run lint` に入れていない（`public/` に前からある PNG・JPEG・GIF で止まるため）。前からあるファイルの指摘は、足したファイルの指摘と分けて読む
+- 写真か動画を `public/` に足すときは、docs/media.md の決まりで載せる。足したら `node scripts/check-media.mjs` を実行する。この検査は `npm run lint` に入れていない（`public/` に前からある PNG・JPEG・GIF で止まるため）。前からあるファイルの指摘は、足したファイルの指摘と分けて読む
 - コードが仕様と食い違っていたら、コードを仕様に合わせる
 - 仕様を変えるときは、変える前に案をユーザーに見せる。同意を得たら、docs/ を先に直してからコードを直す
