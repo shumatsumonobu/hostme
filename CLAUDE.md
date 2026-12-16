@@ -71,28 +71,6 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - パスエイリアス: `@/*` → `src/*`
 - docs/standards.md の命名規則に従うこと。
 
-## D1（データベース）
-
-[Cloudflare D1](https://developers.cloudflare.com/d1/) を使う製品が、表の定義（`migrations/`）と SQL を書くときの決まり。D1 を使わない製品には該当しない
-
-D1 の無料の枠と料金は、SQL を送った回数ではなく、データベースが調べたレコードの数で数える（公式の [Pricing](https://developers.cloudflare.com/d1/platform/pricing/) のページ）
-
-- 読んだ数は、返したレコードの数ではなく、調べたレコードの数。索引の無い列で絞る SQL は、返すのが1件でも、表の全レコードを読んだ数になる（1000 件の表から1件を探すと、索引なしは 1000、索引ありは 1）
-- 無料の枠は、読む数が1日 500 万レコード、書く数が1日 10 万レコード。届くと、その日（UTC の 0 時まで）は D1 に SQL を送れない
-- 索引を付けた列を書くと、書いた数が1つ多く数えられる
-
-決まり
-
-- `WHERE`・`JOIN`・`ORDER BY` で使う列に、索引か主キーを付ける。2つの列で絞る SQL には、その2つの列の索引を付ける。表の全レコードを読む SQL を書かない
-- 索引は、SQL が絞る・つなぐ・並べるのに使う列にだけ付ける（付けた数だけ、書く数が増える）
-- 主キーが文字か、複数の列の表は、`WITHOUT ROWID` を付けて作る。付けないと、主キーの索引が表とは別に作られ（[SQLite の WITHOUT ROWID のページ](https://www.sqlite.org/withoutrowid.html)）、1件書くたびに書いた数が2になる
-- `ORDER BY RANDOM()` と、先頭が `%` の `LIKE`（`LIKE '%語%'`）を使わない。どちらも全レコードを読む（公式の [Use indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/) のページの「Indexes and your bill」）
-- SQL か表の定義を足す・変えるときは、その SQL の頭に `EXPLAIN QUERY PLAN` を付けて開発環境の D1 で実行し、結果を確かめる。`SCAN`（全レコードを読む）が出たら、索引か SQL を直す。`SEARCH` で始まる行（`USING INDEX`、`USING COVERING INDEX`、`USING PRIMARY KEY`、`USING INTEGER PRIMARY KEY` のどれかが続く）なら通す。開発環境はレコードが少なく、読んだ数の大きさでは索引の付け忘れに気づけないので、この確かめで見つける
-- 開発のときは、D1 が SQL ごとに返す `meta.rows_read` と `meta.rows_written` を、サーバーのログに出す
-- 全員に同じ内容を返す読み出しは、返事をキャッシュして、D1 を読む回数を減らす。キャッシュする時間は `docs/spec.md` で決める
-- ページを開いただけでは、D1 に書かない
-- 公開したあとに、読む数が多い SQL を見るコマンドは `npx wrangler d1 insights {データベース名}`（公式の [Metrics and analytics](https://developers.cloudflare.com/d1/observability/metrics-analytics/) のページに、実験中のコマンドとある）
-
 ## ドキュメント体制（SoT）
 
 1つの情報は1か所だけに書く。ほかの場所からは、ファイル名で指す
@@ -108,20 +86,29 @@ D1 の無料の枠と料金は、SQL を送った回数ではなく、データ�
 | セキュリティ対策 | [docs/security.md](docs/security.md) |
 | 画面の文言の採点基準 | [docs/copy.md](docs/copy.md) |
 | 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
+| D1 の索引と SQL の決まり（D1 を使う製品だけが読む） | [docs/d1.md](docs/d1.md) |
 | コマンド、構成、守る決まり | この CLAUDE.md |
 | docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
 
 - 文書（docs/ の文書、CLAUDE.md、README.md、`.claude/` の文書）を書く・直すときは、docs/standards.md の「文書の文体」に従う。文書の書き方の決まりを足すときは、その節に足す
 - 文書に書くファイルは、このリポの中のパスで指す（ほかのリポのパスは、このリポだけを開いた人と Claude には開けない）。このリポに無い文書に触れるときは、「このリポに置かない」とだけ書く
 
-## 共通ルールの読み込み
+## 共通ルールを読む場面
 
-次の4つは、下の行でこの CLAUDE.md に取り込まれ、会話のはじめに全文が読み込まれる。読み直さなくてよい。文書を足す・消すときは、この行と上の表を一緒に直す
+次の文書は、会話のはじめには読み込まれない。表の場面になったら、作業の前に読む。共通ルールの文書を足す・消すときは、この表と「ドキュメント体制（SoT）」の表を一緒に直す
 
-@docs/standards.md
-@docs/copy.md
-@docs/media.md
-@docs/security.md
+| 場面 | 読む文書 |
+|---|---|
+| 文書（md）を書く・直す。ファイルかフォルダに名前を付ける | docs/standards.md |
+| 画面に出す文言を書く・直す | docs/copy.md |
+| 写真か動画を画面に足す | docs/media.md |
+| 外部のリソース（スクリプト、API、CDN、フォント、画像）を足す。デプロイの前 | docs/security.md |
+| D1 の表の定義（`migrations/`）か SQL を足す・変える | docs/d1.md（足したあとの確かめ方も、この文書にある） |
+
+次の2つは docs/security.md の決まりで、コードを書くたびに関係するので、ここにも書く
+
+- 外部リンクには `rel="noopener noreferrer"` を付ける。`window.open` は第3引数に `noopener,noreferrer` を渡す
+- 認証トークンなどの機密データを localStorage に保存しない
 
 ## 仕様の扱い
 
