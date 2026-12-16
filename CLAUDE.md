@@ -84,13 +84,25 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | デプロイ手順 | [docs/deploy.md](docs/deploy.md) |
 | 命名規則 | [docs/standards.md](docs/standards.md) |
 | セキュリティ対策 | [docs/security.md](docs/security.md) |
+| 画面の文言の採点基準 | [docs/copy.md](docs/copy.md) |
+| 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
 | コマンド、構成、守る決まり | この CLAUDE.md |
 | docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
+
+## 共通ルールの読み込み
+
+次の4つは、下の行でこの CLAUDE.md に取り込まれ、会話のはじめに全文が読み込まれる。読み直さなくてよい。文書を足す・消すときは、この行と上の表を一緒に直す
+
+@docs/standards.md
+@docs/copy.md
+@docs/media.md
+@docs/security.md
 
 ## 仕様の扱い
 
 - `docs/spec.md` が入口。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
 - 実装の前に、その機能に関わる docs/ のファイルを読む
-- 画面に出す固定文は、仕様の文を一字一句そのまま使う
+- 画面に出す固定文は、仕様の文を一字一句そのまま使う。文言を新しく書く・直すときは、docs/copy.md で採点してから見せる
+- 写真か動画を `public/` に足すときは、docs/media.md の決まりで載せる。足したら `node scripts/check-media.mjs` を流す。この検査は `npm run lint` に入れていない（`public/` に前からある PNG・JPEG・GIF で止まるため）。前からあるファイルの指摘は、足したファイルの指摘と分けて読む
 - コードが仕様と食い違っていたら、コードを仕様に合わせる
 - 仕様を変えるときは、変える前に案をユーザーに見せる。同意を得たら、docs/ を先に直してからコードを直す
