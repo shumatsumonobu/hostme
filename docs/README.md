@@ -6,6 +6,7 @@
 | [standards.md](standards.md) | 命名規則、文書の文体 |
 | [copy.md](copy.md) | 画面の文言の採点基準 |
 | [media.md](media.md) | 写真と動画の形式・大きさ・読み込み方 |
+| [d1.md](d1.md) | D1 の索引と SQL の決まり（D1 を使う製品だけが読む） |
 
 ## 仕様
 | ファイル | 内容 | 状態 |
