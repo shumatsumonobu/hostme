@@ -59,8 +59,8 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 
 - 見た目の決定は `.design/declaration.md`（色・書体・余白・角丸・テーマ数の宣言。置き場はスキルの既定）。まだ無いので、次に画面を触るとき `/design-discipline-init` を1回実行して作る（宣言は subject から導かれ、コードの既存値がある場所は宣言の definition sites に書かれる）。以後のセッションはそれを読んで作る
 - `src/app/globals.css` の CSS 変数は宣言の写し。宣言ができた後は、見た目の変更は宣言 → globals.css の順で行う
-- 画面ができたら `/design-discipline-inspect` で修理リストを出し、`/design-discipline-fix` で消化する
-- スキル本体は `.claude/skills/design-discipline/`（エントリは init / review / inspect / fix の4つ）。隣の `frontend-design` は配色・書体の判断層で、無いと design-discipline が動かないので消さない
+- 画面ができたら `/design-discipline-inspect` で修正箇所の一覧（repair list）を出し、`/design-discipline-fix` で修正する
+- スキルの定義は `.claude/skills/design-discipline/`（コマンドは init / review / inspect / fix の4つ）。同じフォルダの `frontend-design` は配色・書体の判断層で、無いと design-discipline が動かないので消さない
 
 ## Constraints
 
@@ -95,7 +95,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 
 ## 共通ルールを読む場面
 
-次の文書は、会話のはじめには読み込まれない。表の場面になったら、作業の前に読む。共通ルールの文書を足す・消すときは、この表と「ドキュメント体制（SoT）」の表を一緒に直す
+次の文書は、セッションの開始時には読み込まれない。表の場面になったら、作業の前に読む。共通ルールの文書を足す・消すときは、この表と「ドキュメント体制（SoT）」の表を一緒に直す
 
 | 場面 | 読む文書 |
 |---|---|
@@ -112,7 +112,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 
 ## 仕様の扱い
 
-- `docs/spec.md` が入口。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
+- 最初に `docs/spec.md` を読む。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
 - 実装の前に、その機能に関わる docs/ のファイルを読む
 - 画面に出す固定文は、仕様の文を一字一句そのまま使う。文言を新しく書く・直すときは、docs/copy.md で採点してから見せる
 - 写真か動画を `public/` に足すときは、docs/media.md の決まりで載せる。足したら `node scripts/check-media.mjs` を実行する。この検査は `npm run lint` に入れていない（`public/` に前からある PNG・JPEG・GIF で止まるため）。前からあるファイルの指摘は、足したファイルの指摘と分けて読む
