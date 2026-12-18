@@ -3,5 +3,21 @@
     "deny": [
       "Edit(./.claude/skills/**)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/scripts/check-stop.mjs"
+            ],
+            "timeout": 300
+          }
+        ]
+      }
+    ]
   }
 }

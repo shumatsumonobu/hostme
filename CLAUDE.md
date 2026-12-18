@@ -13,9 +13,15 @@ npm run build        # プロダクションビルド（cf:deployが内部で使
 npm run test         # vitest 全テスト実行
 npm run test:watch   # vitest ウォッチモード
 npm run lint         # ESLint
+npm run check        # 型の検査（tsc --noEmit）+ テスト（vitest）。コードを変えたら、終える前に実行する
+npm run check:e2e    # 開発サーバーを起動し、画面を Chrome で開いて確かめる（scripts/check-e2e.mjs）。画面を変えたあとと、デプロイの前に実行する
 npm run cf:deploy    # Cloudflare Workers デプロイ（WSL自動経由、Windowsから実行OK）
 npm run cf:preview   # Cloudflare Workers ローカルプレビュー（同上）
 ```
+
+- コードに変更があるまま Claude が作業を終えようとすると、Stop フック（`.claude/settings.json` → `scripts/check-stop.mjs`）が `npm run check` を実行し、失敗したら結果を差し戻す。差し戻されたら直してから終える。直さないと決めた時は、理由を報告する
+- 画面を足したら、`scripts/check-e2e.mjs` の `PAGES` にパスを足す
+- `npm run check` に lint は入れていない。`npm run lint` は、前からあるエラー（`scripts/record-demo.js` の `require`、`src/components/TypingText.tsx` の ref の書き換え）で失敗するため。直したら `check` に `npm run -s lint` を足す
 
 単一テスト: `npx vitest run src/lib/calc.test.ts`
 

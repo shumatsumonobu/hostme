@@ -12,7 +12,10 @@
     "cf:preview": "bash scripts/preview.sh",
     "cf:deploy": "bash scripts/deploy.sh",
     "record-demo": "node scripts/record-demo.js",
-    "take-screenshots": "node scripts/record-demo.js --screenshots"
+    "take-screenshots": "node scripts/record-demo.js --screenshots",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run -s typecheck && npm run -s test",
+    "check:e2e": "node scripts/check-e2e.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.17.1",
