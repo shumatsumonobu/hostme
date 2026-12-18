@@ -7,7 +7,7 @@
 //   - コンソールのエラーと、捕まえていない例外が無い
 // 画面を足したら PAGES に足す。ブラウザは手元の Chrome を使う（ダウンロードしない）
 // 開発サーバーが起動中なら、そのサーバーを使う（Next.js は、同じフォルダで2つ目の開発サーバーを起動させない）
-// ほかのサーバー（プレビューなど）を見る時は、CHECK_E2E_URL に URL を渡す
+// ほかのサーバー（プレビューなど）を見る時と、起動中のサーバーの URL を Next.js が出さない版では、CHECK_E2E_URL に URL を渡す
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:net";
 import path from "node:path";
@@ -17,8 +17,11 @@ import { chromium } from "playwright";
 const PAGES = ["/","/diagnose","/about","/lp"];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-// 起動中の開発サーバーがあると、next dev はこの文を出して終わる
-const EXISTING_SERVER = /existing server at (http:\/\/localhost:\d+)/;
+// 起動中の開発サーバーがあると、next dev は「already running」の文と、そのサーバーの URL を出して終わる。
+// URL の出し方は Next.js の版で違う（「existing server at {URL}」か、「- Local: {URL}」）
+// 古い版は URL を出さず、「Unable to acquire lock」とだけ出す。その時は CHECK_E2E_URL で渡してもらう
+const ALREADY_RUNNING = /Another next dev server is already running|Unable to acquire lock/;
+const EXISTING_URL = /(?:existing server at|- Local:)\s+(http:\/\/localhost:\d+)/;
 const START_TIMEOUT_MS = 120_000;
 // 検査の対象から外す読み込み先。手元の開発サーバーでは、必ず失敗する物
 //   - favicon.ico: ブラウザが自動で取りに行く。アイコンを置く前の段階で失敗しないようにする
@@ -66,10 +69,14 @@ async function startServer() {
   const deadline = Date.now() + START_TIMEOUT_MS;
   while (Date.now() < deadline) {
     if (server.exitCode !== null) {
-      const existing = serverLog.match(EXISTING_SERVER);
+      const at = serverLog.search(ALREADY_RUNNING);
+      const existing = at < 0 ? null : serverLog.slice(at).match(EXISTING_URL);
       if (existing) {
         console.log(`[check:e2e] using the dev server already running at ${existing[1]}`);
         return existing[1];
+      }
+      if (at >= 0) {
+        throw new Error("a dev server is already running in this folder. Run again with CHECK_E2E_URL set to its URL (for example CHECK_E2E_URL=http://localhost:3000)");
       }
       throw new Error(`dev server exited with code ${server.exitCode}`);
     }
