@@ -25,6 +25,19 @@ npm run cf:preview   # Cloudflare Workers ローカルプレビュー（同上�
 
 単一テスト: `npx vitest run src/lib/calc.test.ts`
 
+## 環境
+
+動かす場所は、次の3つの語で呼ぶ。会話、文書、コードのコメントで、同じ語を使う（指す先を取り違えると、本番のデータを書き換える事故になる）
+
+| 呼び方 | 指す物 |
+|---|---|
+| 開発環境 | 自分の PC で動かす時（`npm run dev`、`npm run cf:preview`） |
+| 検証環境 | Cloudflare の上で、公開の前に試す場所（作った製品だけ） |
+| 本番環境 | Cloudflare の上で、利用者が使う場所（`npm run cf:deploy` の先） |
+
+- 検証環境と本番環境を対象にする操作（デプロイ、データベースの作成、表の定義の適用）は、その場でユーザーに確かめてから行う
+- 「本番ビルド」は作り方の名前（`next build` で作った物）で、環境の名前ではない。自分の PC で動かす本番ビルドは、開発環境
+
 ## Architecture
 
 ターミナル風UIのホスティング診断ツール。7問の質問 → 10サービスをスコアリング → TOP3を表示。
@@ -67,6 +80,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - `src/app/globals.css` の CSS 変数は宣言の写し。宣言ができた後は、見た目の変更は宣言 → globals.css の順で行う
 - 画面ができたら `/design-discipline-inspect` で修正箇所の一覧（repair list）を出し、`/design-discipline-fix` で修正する
 - スキルの定義は `.claude/skills/design-discipline/`（コマンドは init / review / inspect / fix の4つ）。同じフォルダの `frontend-design` は配色・書体の判断層で、無いと design-discipline が動かないので消さない
+- ボタンと入力の欄は、最初の画面から `src/components/` の共通の部品にして使う。画面に、ボタンの様式と `<input>` を直接書かない。字のリンク、閉じる印、ヘッダー、ロゴも同じ（画面ごとに書くと、あとで全部の画面を直す事になる）
 
 ## Constraints
 
@@ -76,6 +90,13 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - テーマCSS変数は `src/app/globals.css` の `:root` と `[data-theme="..."]` で定義
 - パスエイリアス: `@/*` → `src/*`
 - docs/standards.md の命名規則に従うこと。
+
+## 仮の物
+
+仮の物（仮の絵、仮の値、まだ無い機能の代わりに置いた物）は、置いた時に、この節に1行で書く（何が仮か、どのファイルか）。本物に替えたら、行を消す
+
+- 仮の物そのものを、画面のレビューと採点の対象にしない。仮の物が原因の欠点は、そう書いて採点から外す（仮の物を直しても、本物に替えた時に決め直しになる）
+- 仮の物から決まる値と部品を、作り込まない
 
 ## ドキュメント体制（SoT）
 
@@ -88,11 +109,12 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | スコア計算 | [docs/spec/scoring.md](docs/spec/scoring.md) |
 | 実装計画 | [docs/plan.md](docs/plan.md) |
 | デプロイ手順 | [docs/deploy.md](docs/deploy.md) |
-| 命名規則、文書の文体 | [docs/standards.md](docs/standards.md) |
+| 命名規則、決まりの書き方、文書の文体 | [docs/standards.md](docs/standards.md) |
 | セキュリティ対策 | [docs/security.md](docs/security.md) |
 | 画面の文言の採点基準 | [docs/copy.md](docs/copy.md) |
 | 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
 | D1 の索引と SQL の決まり（D1 を使う製品だけが読む） | [docs/d1.md](docs/d1.md) |
+| Google のサインインの設定の決まり（Google のサインインを使う製品だけが読む） | [docs/google-signin.md](docs/google-signin.md) |
 | コマンド、構成、守る決まり | この CLAUDE.md |
 | docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
 
@@ -105,11 +127,12 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 
 | 場面 | 読む文書 |
 |---|---|
-| 文書（md）を書く・直す。ファイルかフォルダに名前を付ける | docs/standards.md |
+| 文書（md）を書く・直す。守る決まりを足す。ファイルかフォルダに名前を付ける | docs/standards.md |
 | 画面に出す文言を書く・直す | docs/copy.md |
 | 写真か動画を画面に足す | docs/media.md |
 | 外部のリソース（スクリプト、API、CDN、フォント、画像）を足す。デプロイの前 | docs/security.md |
 | D1 の表の定義（`migrations/`）か SQL を足す・変える | docs/d1.md（足したあとの確かめ方も、この文書にある） |
+| Google のサインインを足す。Google の側の設定（プロジェクト、同意画面、クライアント）を作る・変える | docs/google-signin.md |
 
 次の2つは docs/security.md の決まりで、コードを書くたびに関係するので、ここにも書く
 
