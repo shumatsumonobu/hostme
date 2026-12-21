@@ -4,6 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **コミットに Co-Authored-By を入れない。**
 **コミットメッセージは英語で書く。**
+**コミットは、ファイルを個別に指定せず `git add -A` を使う。**
 
 ## Commands
 
@@ -20,7 +21,7 @@ npm run cf:preview   # Cloudflare Workers ローカルプレビュー（同上�
 ```
 
 - コードに変更があるまま Claude が作業を終えようとすると、Stop フック（`.claude/settings.json` → `scripts/check-stop.mjs`）が `npm run check` を実行し、失敗したら結果を差し戻す。差し戻されたら直してから終える。直さないと決めた時は、理由を報告する
-- 画面を足したら、`scripts/check-e2e.mjs` の `PAGES` にパスを足す
+- テストは、テストするファイルの隣に `{名前}.test.ts` で置く。画面を足したら、`scripts/check-e2e.mjs` の `PAGES` にパスを足す
 - `npm run check` に lint は入れていない。`npm run lint` は、前からあるエラー（`scripts/record-demo.js` の `require`、`src/components/TypingText.tsx` の ref の書き換え）で失敗するため。直したら `check` に `npm run -s lint` を足す
 
 単一テスト: `npx vitest run src/lib/calc.test.ts`
@@ -91,6 +92,9 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - テーマCSS変数は `src/app/globals.css` の `:root` と `[data-theme="..."]` で定義
 - パスエイリアス: `@/*` → `src/*`
 - docs/standards.md の命名規則に従うこと。
+- ユーザーとのやり取り、ファイル内容: **日本語**
+- ファイル名: **英語**
+- console.log・エラーメッセージ: **英語**
 - **絵文字禁止**（ソースコード・ドキュメント・シェルスクリプト）。ログ表示は `[INFO]` / `[WARN]` / `[ERROR]` 等のテキストラベルで代替
 - **判定記号も禁止**（`◎ ○ ● △ ▲ × ✕ ✖ ✗ ✔ ✓ ★ ☆ ⭐`）
   - 表で優劣・可否を示すときは語で書く（`あり / なし`）。列に並ぶ語は全文字が違うものを選ぶ（`対応 / 非対応` は共通文字が多く見分けにくい）
@@ -121,6 +125,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
 | D1 の索引と SQL の決まり（D1 を使う製品だけが読む） | [docs/d1.md](docs/d1.md) |
 | Google のサインインの設定の決まり（Google のサインインを使う製品だけが読む） | [docs/google-signin.md](docs/google-signin.md) |
+| 見た目の決定（色、書体、余白、角丸、テーマ数） | `.design/declaration.md`（`/design-discipline-init` が作る。テンプレートには無い） |
 | コマンド、構成、守る決まり | この CLAUDE.md |
 | docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
 
