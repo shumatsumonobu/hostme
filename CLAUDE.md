@@ -122,7 +122,6 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 | 命名規則、決まりの書き方、文書の文体 | [docs/standards.md](docs/standards.md) |
 | セキュリティ対策 | [docs/security.md](docs/security.md) |
 | 画面の文言の採点基準 | [docs/copy.md](docs/copy.md) |
-| 画面に置く要素の決まり（説明の文、重ねて出す画面、状態のラベル、一覧の行の押せる範囲） | [docs/ui.md](docs/ui.md) |
 | 写真と動画の形式・大きさ・読み込み方 | [docs/media.md](docs/media.md) |
 | D1 の索引と SQL の決まり（D1 を使う製品だけが読む） | [docs/d1.md](docs/d1.md) |
 | Google のサインインの設定の決まり（Google のサインインを使う製品だけが読む） | [docs/google-signin.md](docs/google-signin.md) |
@@ -141,7 +140,6 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 |---|---|
 | 文書（md）を書く・直す。守る決まりを足す。ファイルかフォルダに名前を付ける | docs/standards.md |
 | 画面に出す文言を書く・直す | docs/copy.md |
-| 画面を作る・直す。画面に要素（説明の文、モーダル、バッジ、一覧）を足す | docs/ui.md |
 | 写真か動画を画面に足す | docs/media.md |
 | 外部のリソース（スクリプト、API、CDN、フォント、画像）を足す。デプロイの前 | docs/security.md |
 | D1 の表の定義（`migrations/`）か SQL を足す・変える | docs/d1.md（足したあとの確かめ方も、この文書にある） |

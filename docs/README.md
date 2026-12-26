@@ -7,7 +7,6 @@
 |---------|------|
 | [standards.md](standards.md) | 命名規則、決まりの書き方、文書の文体 |
 | [copy.md](copy.md) | 画面の文言の採点基準 |
-| [ui.md](ui.md) | 画面に置く要素の決まり（説明の文、重ねて出す画面、状態のラベル、一覧の行の押せる範囲） |
 | [media.md](media.md) | 写真と動画の形式・大きさ・読み込み方 |
 | [d1.md](d1.md) | D1 の索引と SQL の決まり（D1 を使う製品だけが読む） |
 | [google-signin.md](google-signin.md) | Google のサインインの設定の決まり（Google のサインインを使う製品だけが読む） |
