@@ -1,2 +1,2 @@
-design-discipline: shumatsumonobu/vitruvian-design 771aae1 (imported 2026-12-26)
+design-discipline: shumatsumonobu/vitruvian-design 18860db (imported 2026-12-27)
 frontend-design: anthropics/skills 34040c9 (imported 2026-09-17)
